@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Student Job Assistant
 
-## Getting Started
+Premium AI-powered job search for international students in Australia.
 
-First, run the development server:
+## Stack
+
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- Lucide React
+- ESLint
+- npm
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | Description              |
+| --------------- | ------------------------ |
+| `npm run dev`   | Start development server |
+| `npm run build` | Production build         |
+| `npm start`     | Run production server    |
+| `npm run lint`  | Run ESLint               |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/                 # App Router pages & global styles
+    dashboard/         # Authenticated-style product shell (demo)
+  components/
+    dashboard/         # Dashboard sections & job UI
+    landing/           # Marketing landing sections
+    layout/            # Marketing header/footer
+    ui/                # Reusable UI primitives
+  context/             # Client state (saved jobs)
+  hooks/               # Shared React hooks
+  lib/                 # Mock data, filters, utilities
+  types/               # Shared TypeScript types
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Demo dashboard
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000/dashboard](http://localhost:3000/dashboard).
 
-## Deploy on Vercel
+All job listings, employers, match scores, and applications are fictional demo data.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Resume Assistant
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000/dashboard/resume](http://localhost:3000/dashboard/resume).
+
+- Upload PDF or DOCX (processed in memory; original files are not stored publicly)
+- Extract text, select a demo job, compare skills (including short acronyms like RSA/SQL/AWS/POS)
+- Review matched / partial / missing skills in the analysis report
+- Edit drafts and export as **PDF**, **DOCX**, or TXT
+- Optional AI (server-side only via Groq OpenAI-compatible API):
+  - copy `.env.example` to `.env.local`
+  - set `OPENAI_API_KEY`, `OPENAI_BASE_URL=https://api.groq.com/openai/v1`, `OPENAI_MODEL=openai/gpt-oss-20b`
+  - restart the Next.js server after env changes
+- Without an API key, local rule-based analysis still runs and is clearly labelled as non-AI
+- Local mock AI for tests: `npm run mock:openai` then point `OPENAI_BASE_URL` at `http://127.0.0.1:4010/v1`

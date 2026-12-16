@@ -6,12 +6,22 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "mock:openai": "node scripts/mock-openai-server.mjs",
+    "test:phase2": "node scripts/mock-openai-server.mjs & MOCK_PID=$!; sleep 0.4; OPENAI_API_KEY=sk-mock-test-key OPENAI_BASE_URL=http://127.0.0.1:4010/v1 OPENAI_MODEL=mock-resume-model tsx scripts/phase2-verify.mts; STATUS=$?; kill $MOCK_PID 2>/dev/null; exit $STATUS",
+    "test:groq": "tsx scripts/verify-groq.mts",
+    "test:audit": "tsx scripts/e2e-audit.mts",
+    "test": "npm run test:phase2 && npm run test:groq && npm run test:audit"
   },
   "dependencies": {
+    "docx": "^9.16.2",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.91.0",
+    "mammoth": "^1.13.1",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "unpdf": "^3.1.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -21,6 +31,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }
